@@ -67,3 +67,9 @@ tools/aif2pcm/aif2pcm
 __pycache__
 .map_version
 .github/skills
+gdd-h.md
+gld-h.md
+gpm-h.md
+
+# Exceptions
+!src/data/region_map/porymap_config.json
