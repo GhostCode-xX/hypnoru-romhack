@@ -1597,7 +1597,6 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
 
     [EFFECT_CLONETA] =
     {
-        .battleScript = BattleScript_EffectCloneta,
         .battleTvScore = 2,
     },
 };

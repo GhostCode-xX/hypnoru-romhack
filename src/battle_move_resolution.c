@@ -4991,6 +4991,17 @@ static enum MoveEndResult MoveEndMoveBlock(struct BattleCalcValues *cv)
 
         switch (cv->moveEffect)
         {
+        case EFFECT_CLONETA:
+            // Copy the selected target's moves after the normal damage resolution.
+            if (battlerDef == cv->battlerDef
+             && IsBattlerAlive(cv->battlerAtk)
+             && ShouldApplyAfterHitEffects(cv->battlerAtk, battlerDef))
+            {
+                gBattlerTarget = battlerDef;
+                BattleScriptCall(BattleScript_EffectCloneta);
+                return MOVEEND_RESULT_RUN_SCRIPT;
+            }
+            break;
         case EFFECT_SPIT_UP:
         case EFFECT_SWALLOW:
             if (!gBattleStruct->unableToUseMove)
