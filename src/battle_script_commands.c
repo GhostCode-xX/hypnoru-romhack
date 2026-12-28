@@ -7525,7 +7525,7 @@ void BS_TryRevivalBlessing(void)
     {
         struct Pokemon *party = GetBattlerParty(gBattlerAttacker);
 
-        u16 hp = GetMonData(&party[gSelectedMonPartyId], MON_DATA_MAX_HP) / 2;
+        u16 hp = max(1, GetMonData(&party[gSelectedMonPartyId], MON_DATA_MAX_HP) / 2);
         BtlController_EmitSetMonData(gBattlerAttacker, B_COMM_TO_CONTROLLER, REQUEST_HP_BATTLE, 1u << gSelectedMonPartyId, sizeof(hp), &hp);
         MarkBattlerForControllerExec(gBattlerAttacker);
         PREPARE_SPECIES_BUFFER(gBattleTextBuff1, GetMonData(&party[gSelectedMonPartyId], MON_DATA_SPECIES));
@@ -8933,19 +8933,16 @@ void BS_TryAdrenalineOrb(void)
     enum BattlerId battler = gBattleScripting.battler;
     enum HoldEffect holdEffect = GetBattlerHoldEffect(battler);
 
+    gBattlescriptCurrInstr = cmd->nextInstr;
+
     if (gBattleStruct->intimidateActivated
-     && !gBattleStruct->adrenalineOrbActivated // there might be a better way to solve this
+     && !gBattleStruct->adrenalineOrbActivated // removing this causes the activation to loop
      && holdEffect == HOLD_EFFECT_ADRENALINE_ORB)
     {
         gBattleStruct->adrenalineOrbActivated = TRUE;
         gLastUsedItem = gBattleMons[battler].item;
         SetStatChange2(battler, STAT_SPEED, 1);
-        BattleScriptPush(cmd->nextInstr);
-        gBattlescriptCurrInstr = BattleScript_AdrenalineOrbActivates;
-    }
-    else
-    {
-        gBattlescriptCurrInstr = cmd->nextInstr;
+        BattleScriptCall(BattleScript_AdrenalineOrbActivates);
     }
 }
 
