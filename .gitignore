@@ -78,3 +78,10 @@ gpm-h.md
 # Exceptions
 !src/data/region_map/porymap_config.json
 memory
+
+# Contexto temporal de desarrollo local
+/CurrentContext.md
+/opencode.jsonc
+/AGENTS.md
+# Versión de Hypnoruzation (WIP)
+/include/config/hypnoruzation.h

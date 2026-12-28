@@ -50,7 +50,7 @@ static const struct SpriteTemplate sQuickstartHudTemplate = {
 
 static const struct CompressedSpriteSheet sSpriteSheet_QuickstartHud = {
     .data = gQuickstartHudGfx,
-    .size = 0x200,
+    .size = 0x400, // Reserva el sprite completo de 64 x 32 píxeles.
     .tag = TAG_SKIP_INTRO
 };
 static const struct SpritePalette sSpritePalette_QuickstartHud = {
@@ -102,7 +102,10 @@ static void CB2_SkipToNewGame(void)
 
 static void LoadQuickstartSpritsheetAndPal(void)
 {
-    LoadCompressedSpriteSheet(&sSpriteSheet_QuickstartHud);
+    // La imagen mide 64 x 16; la mitad inferior debe ser transparente.
+    u32 hudGfx[256] = {0};
+
+    LoadCompressedSpriteSheetOverrideBuffer(&sSpriteSheet_QuickstartHud, hudGfx);
     LoadSpritePalette(&sSpritePalette_QuickstartHud);
 }
 

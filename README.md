@@ -1,9 +1,15 @@
 # Pokemon Hypnoruzation / Pokemon Hypnorutización
 
-*[WIP]
+## [WIP]
 Pokemon Hypnoruzation is a (in development) Frlg romhack built over the pokeemerald RHH expansion project.
 
 It brings a visit to Kanto (yet again) in a timeline where it was taken in quaratine, all caused by a monstruous Hypno who got controll all over the place, you mission will be get in there, free the people caught, catch strong pokemon and beat the crazy Hypno.
+
+This project has made use of Porymap, Aseprite, Sekaiju, Tilemap Studio, DSPRE (reference from HGSS maps), and mGBA for testing.
+
+Beforehand I will state the use of AI for helping in developing, research, finding tables and data, and compiling the ROM for many tests consecutively after minor changes, also I state this for minimizing issues related to the usage of AI in general, and to shut up the ill and absurd outrage around something involving AI in even minor proportions, and if I develop any feature in this game, I know it won't be recevied by many people (including RHH itself) cus of the witchhunt around AI and the devilization of it (this based from the 1.16.0 update in their contributions politcies, their AI statement), so this will remain as pretty much separated and just updating with what they update the base RHH repo.
+
+So that's all by my part, if you enjoy the game, feel free to download it and give feedback if you feel to do it.
 
 ## Below the original README content that belongs to the RHH project
 

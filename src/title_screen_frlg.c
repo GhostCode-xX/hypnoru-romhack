@@ -22,6 +22,9 @@
 #include "scanline_effect.h"
 #include "sound.h"
 #include "task.h"
+#include "sprite.h"                  // Manejo de sprites.
+#include "text.h"                    // Impresión del texto.
+#include "config/hypnoruzation.h"    // Etiqueta de versión.
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
@@ -202,6 +205,71 @@ enum {
     PAL_TAG_UNUSED,
     PAL_TAG_SLASH,
 };
+
+#define TAG_HYPNO_VER 0x7F00
+
+static void ShowHypnoVer(void){
+    static const u8 verText[] = _(HYPNO_VERSION);
+
+    static const u32 blankGfx[256] = {0};
+
+    static const u16 verPal[16] = {
+        RGB(0, 0, 0),
+        RGB2GBA(16, 16, 16),   // Letras: #101010.
+        RGB2GBA(16, 131, 141),  // Sombra azulada del HUD.
+    };
+
+    static const struct SpriteSheet sheet = {
+        .data = blankGfx,
+        .size = sizeof(blankGfx),
+        .tag = TAG_HYPNO_VER,
+    };
+
+    static const struct SpritePalette palette = {
+        .data = verPal,
+        .tag = TAG_HYPNO_VER,
+    };
+
+    static const struct OamData oam = {
+        .shape = SPRITE_SHAPE(64x32),
+        .size = SPRITE_SIZE(64x32),
+        .priority = 0,
+    };
+
+    static const struct SpriteTemplate template = {
+        .tileTag = TAG_HYPNO_VER,
+        .paletteTag = TAG_HYPNO_VER,
+        .oam = &oam,
+        .anims = gDummySpriteAnimTable,
+        .images = NULL,
+        .affineAnims = gDummySpriteAffineAnimTable,
+        .callback = SpriteCallbackDummy,
+    };
+
+    static const u8 colors[] = {0, 1, 2};
+
+    const u32 *sources[] = {blankGfx};
+    u8 spriteId;
+
+    SetDefaultFontsPointer();
+
+    LoadSpriteSheet(&sheet);
+    LoadSpritePalette(&palette);
+
+    // Alineada debajo de los 16 píxeles visibles del HUD New Game.
+    spriteId = CreateSprite(&template, QUICKSTART_HUD_X, QUICKSTART_HUD_Y + 16, 0);
+
+    SetupSpritesForTextPrinting(&spriteId, sources, 1, 1);
+
+    AddSpriteTextPrinterParameterized3(
+        spriteId,
+        FONT_SMALL,
+        0,
+        0,
+        colors,
+        TEXT_SKIP_DRAW,
+        verText);
+}
 
 static const struct SpriteTemplate sSpriteTemplate_FlameOrLeaf = {
     .tileTag = TILE_TAG_FLAME_OR_LEAF,
@@ -425,7 +493,7 @@ void CB2_InitTitleScreenFrlg(void)
             sTitleScreenTimerTaskId = CreateTask(Task_TitleScreenTimer, 2);
             SetVBlankCallback(VBlankCB);
             SetMainCallback2(CB2_TitleScreenRun);
-            m4aSongNumStart(MUS_TITLE);
+            m4aSongNumStart(MUS_HYPNO_TITLE);
         }
         return;
     }
@@ -665,6 +733,7 @@ static void SetTitleScreenScene_Run(s16 *data)
 #endif
         SetGpuRegsForTitleScreenRun();
         tSlashSpriteId = CreateSlashSprite();
+        ShowHypnoVer();
         tState++;
         [[fallthrough]];
     case 1:
