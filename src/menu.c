@@ -353,12 +353,20 @@ void LoadMessageBoxAndFrameGfx(u8 windowId, bool8 copyToVram)
 
 void Menu_LoadStdPal(void)
 {
-    LoadPalette(gStandardMenuPalette, BG_PLTT_ID(STD_WINDOW_PALETTE_NUM), STD_WINDOW_PALETTE_SIZE);
+    if (gSaveBlock2Ptr->optionsWindowFrameType == 20)
+        // Tema oscuro (marco 21): paleta C, sin sobrescribir con gStandardMenuPalette clara.
+        LoadPalette(sDarkThemeTextPal, BG_PLTT_ID(STD_WINDOW_PALETTE_NUM), PLTT_SIZE_4BPP);
+    else
+        LoadPalette(gStandardMenuPalette, BG_PLTT_ID(STD_WINDOW_PALETTE_NUM), STD_WINDOW_PALETTE_SIZE);
 }
 
 void Menu_LoadStdPalAt(u16 offset)
 {
-    LoadPalette(gStandardMenuPalette, offset, STD_WINDOW_PALETTE_SIZE);
+    if (gSaveBlock2Ptr->optionsWindowFrameType == 20)
+        // Ventana de guardado y diálogo inicial de Oak: bordes oscuros con el marco 21.
+        LoadPalette(sDarkThemeTextPal, offset, PLTT_SIZE_4BPP);
+    else
+        LoadPalette(gStandardMenuPalette, offset, STD_WINDOW_PALETTE_SIZE);
 }
 
 static UNUSED const u16 *Menu_GetStdPal(void)
@@ -1562,6 +1570,14 @@ void *malloc_and_decompress(const void *src, u32 *size)
 {
     void *ptr;
     u32 localSize = GetDecompressedDataSize(src);
+
+    // Seguridad: rechazar tamaños absurdos que indican datos comprimidos corruptos
+    if (localSize > 0x400000)  // Límite razonable para GBA (4 MB)
+    {
+        if (size != NULL)
+            *size = 0;
+        return NULL;
+    }
 
     if (size != NULL)
         *size = localSize;

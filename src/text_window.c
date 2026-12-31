@@ -6,6 +6,7 @@
 #include "bg.h"
 #include "graphics.h"
 #include "menu.h"
+#include "constants/rgb.h"
 
 static const u16 sStdTextWindow_Gfx[]  = INCGFX_U16("graphics/text_window/std.png", ".4bpp");
 
@@ -29,6 +30,7 @@ static const u8 sTextWindowFrame17_Gfx[] = INCGFX_U8("graphics/text_window/17.pn
 static const u8 sTextWindowFrame18_Gfx[] = INCGFX_U8("graphics/text_window/18.png", ".4bpp");
 static const u8 sTextWindowFrame19_Gfx[] = INCGFX_U8("graphics/text_window/19.png", ".4bpp");
 static const u8 sTextWindowFrame20_Gfx[] = INCGFX_U8("graphics/text_window/20.png", ".4bpp");
+static const u8 sTextWindowFrame21_Gfx[] = INCGFX_U8("graphics/text_window/21.png", ".4bpp");
 
 const u16 gTextWindowFrame1_Pal[] = INCGFX_U16("graphics/text_window/1.png", ".gbapal");
 static const u16 sTextWindowFrame2_Pal[] = INCGFX_U16("graphics/text_window/2.png", ".gbapal");
@@ -50,6 +52,33 @@ static const u16 sTextWindowFrame17_Pal[] = INCGFX_U16("graphics/text_window/17.
 static const u16 sTextWindowFrame18_Pal[] = INCGFX_U16("graphics/text_window/18.png", ".gbapal");
 static const u16 sTextWindowFrame19_Pal[] = INCGFX_U16("graphics/text_window/19.png", ".gbapal");
 static const u16 sTextWindowFrame20_Pal[] = INCGFX_U16("graphics/text_window/20.png", ".gbapal");
+static const u16 sTextWindowFrame21_Pal[] = INCGFX_U16("graphics/text_window/21.png", ".gbapal");
+
+// Paleta C del tema oscuro (marco 21): la usan el texto, los bordes de gMessageBox_Gfx,
+// std.png y 21.png cuando Menu_LoadStdPal / Menu_LoadStdPalAt la cargan en lugar de
+// gStandardMenuPalette (tema claro). No requiere ningún PNG adicional.
+// FONT_NORMAL usa: background/fill = índice 1, foreground = 2, shadow = 3.
+// En GBA 4bpp el índice 0 es transparente, así que el fondo opaco va en 1.
+// gMessageBox_Gfx y std.png dibujan su borde con los índices 11-14; 21.png también usa 15.
+const u16 sDarkThemeTextPal[] =
+{
+    0x0000,                 // 0: transparente
+    RGB(5, 5, 6),           // 1: fondo oscuro; igual al índice 1 de 21.png
+    RGB(31, 31, 31),        // 2: blanco (texto principal)
+    RGB(10, 10, 10),        // 3: sombra de texto; Excepción para mejor legibilidad sobre fondo oscuro
+    RGB(28, 6, 6),          // 4: rojo
+    RGB(20, 7, 7),          // 5: salmón (TEXT_COLOR_LIGHT_RED)
+    RGB(14, 20, 12),        // 6: verde apagado (TEXT_COLOR_GREEN, legible sobre fondo oscuro)
+    RGB(10, 15, 10),        // 7: verde claro apagado (TEXT_COLOR_LIGHT_GREEN)
+    RGB(0, 0, 31),          // 8: azul (TEXT_COLOR_BLUE, legible)
+    RGB(14, 22, 31),        // 9: azul claro (TEXT_COLOR_LIGHT_BLUE)
+    RGB(20, 20, 18),        // 10: crema apagado
+    RGB(3, 3, 4),           // 11: message_box 11 → 21.png 10
+    RGB(5, 5, 5),           // 12: message_box 12 → 21.png 14
+    RGB(5, 6, 6),           // 13: message_box 13 → 21.png 5
+    RGB(10, 10, 10),        // 14: message_box 14 → 21.png 12
+    RGB(17, 17, 14),        // 15: realce exterior (antiguo beige atenuado)
+};
 
 static const u16 sTextWindowPalettes[][16] =
 {
@@ -81,7 +110,8 @@ static const struct TilesPal sWindowFrames[WINDOW_FRAMES_COUNT] =
     {sTextWindowFrame17_Gfx, sTextWindowFrame17_Pal},
     {sTextWindowFrame18_Gfx, sTextWindowFrame18_Pal},
     {sTextWindowFrame19_Gfx, sTextWindowFrame19_Pal},
-    {sTextWindowFrame20_Gfx, sTextWindowFrame20_Pal}
+    {sTextWindowFrame20_Gfx, sTextWindowFrame20_Pal},
+    {sTextWindowFrame21_Gfx, sTextWindowFrame21_Pal}
 };
 
 static const u16 sTextWindowDexNavFrame[] = INCGFX_U16("graphics/text_window/dexnav_pal.pal", ".gbapal");
@@ -179,6 +209,10 @@ void rbox_fill_rectangle(u8 windowId)
 
 const u16 *GetTextWindowPalette(u8 id)
 {
+    // Tema oscuro: cuando el marco 21 está activo, usar colores claros para el texto
+    if (gSaveBlock2Ptr->optionsWindowFrameType == 20)
+        return sDarkThemeTextPal;
+
     switch (id)
     {
     case 0:
@@ -204,6 +238,8 @@ const u16 *GetTextWindowPalette(u8 id)
 
 const u16 *GetOverworldTextboxPalettePtr(void)
 {
+    if (gSaveBlock2Ptr->optionsWindowFrameType == 20)
+        return sDarkThemeTextPal;
     return gMessageBox_Pal;
 }
 

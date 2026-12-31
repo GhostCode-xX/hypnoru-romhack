@@ -89,6 +89,19 @@ static const u8 gText_ButtonTypeLR[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN
 static const u8 gText_ButtonTypeLEqualsA[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}L=A");
 
 static const u16 sOptionMenuText_Pal[] = INCGFX_U16("graphics/interface/option_menu_text.pal", ".gbapal");
+// Tema oscuro (marco 21): mismos índices que sOptionMenuText_Pal / FONT_NORMAL
+static const u16 sDarkThemeOptionMenuText_Pal[] =
+{
+    0x0000,                 // 0: transparente
+    RGB(5, 5, 6),           // 1: fondo oscuro (igual a graphics/text_window/21.png)
+    RGB(31, 31, 31),        // 2: blanco (texto)
+    RGB(24, 24, 24),        // 3: sombra de texto, igual al índice 3 de frame 21
+    RGB(28, 6, 6),          // 4: rojo (opción seleccionada)
+    RGB(24, 14, 10),        // 5: salmón (sombra de selección)
+    RGB(14, 20, 12),        // 6: verde apagado ({COLOR GREEN} en los valores)
+    RGB(10, 15, 10),        // 7: verde claro apagado ({SHADOW LIGHT_GREEN})
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
+};
 // note: this is only used in the Japanese release
 static const u8 sEqualSignGfx[] = INCGFX_U8("graphics/interface/option_menu_equals_sign.png", ".4bpp");
 
@@ -220,7 +233,10 @@ void CB2_InitOptionMenu(void)
         gMain.state++;
         break;
     case 5:
-        LoadPalette(sOptionMenuText_Pal, BG_PLTT_ID(1), sizeof(sOptionMenuText_Pal));
+        if (gSaveBlock2Ptr->optionsWindowFrameType == 20)
+            LoadPalette(sDarkThemeOptionMenuText_Pal, BG_PLTT_ID(1), sizeof(sDarkThemeOptionMenuText_Pal));
+        else
+            LoadPalette(sOptionMenuText_Pal, BG_PLTT_ID(1), sizeof(sOptionMenuText_Pal));
         gMain.state++;
         break;
     case 6:

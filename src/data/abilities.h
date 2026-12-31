@@ -128,6 +128,14 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .breakable = TRUE,
     },
 
+    [ABILITY_NOCTURNAL_WALL] =
+    {
+        .name = _("Muro Noctámbulo"),
+        .description = COMPOUND_STRING("Prevents sleep and boosts\nboth Defense stats on entry."),
+        .aiRating = 7,
+        .breakable = TRUE,
+    },
+
     [ABILITY_COLOR_CHANGE] =
     {
         .name = _("Color Change"),
@@ -2521,12 +2529,6 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .description = COMPOUND_STRING("Levitate and Beast Boost."),
     },
 
-    [ABILITY_314] =
-    {
-        .name = _("-------"),
-        .description = COMPOUND_STRING("No special ability."),
-    },
-
     [ABILITY_MEGA_SOL] =
     {
         .name = _("Mega Sol"),
@@ -2539,10 +2541,12 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .description = COMPOUND_STRING("Ups Fire-type moves."),
     },
 
-    [ABILITY_317] =
+    [ABILITY_UNSTABLE_CODE] =
     {
-        .name = _("-------"),
-        .description = COMPOUND_STRING("No special ability."),
+        .name = _("Código Inestable"),
+        .description = COMPOUND_STRING("Copies foe's status and stat\nchanges on entry. Boosts all\nstats except Accuracy after KO,\nand raises Evasion."),
+        .aiRating = 7,
+        .breakable = TRUE,
     },
 
     [ABILITY_SPICY_SPRAY] =

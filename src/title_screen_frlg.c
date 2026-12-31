@@ -41,9 +41,9 @@ enum TitleScreenScene
 };
 
 #if   defined(FIRERED)
-#define TITLE_SPECIES SPECIES_CHARIZARD
+#define TITLE_SPECIES SPECIES_HEPTANO
 #elif defined(LEAFGREEN)
-#define TITLE_SPECIES SPECIES_VENUSAUR
+#define TITLE_SPECIES SPECIES_HEPTANO
 #endif
 
 static EWRAM_DATA u8 sTitleScreenTimerTaskId = 0;
@@ -108,12 +108,14 @@ static const u32 sStreak_Gfx[] = INCGFX_U32("graphics/title_screen_frlg/leafgree
 #endif
 
 #ifdef FIRERED
-const u16 gGraphics_TitleScreen_GameTitleLogoPals[] = INCGFX_U16("graphics/title_screen_frlg/firered/game_title_logo.pal", ".gbapal");
-const u8 gGraphics_TitleScreen_GameTitleLogoTiles[] = INCGFX_U8("graphics/title_screen_frlg/firered/game_title_logo.png", ".8bpp.smol");
-const u8 gGraphics_TitleScreen_GameTitleLogoMap[] = INCBIN_U8("graphics/title_screen_frlg/firered/game_title_logo.bin.smolTM");
-const u16 gGraphics_TitleScreen_BoxArtMonPals[] = INCGFX_U16("graphics/title_screen_frlg/firered/box_art_mon.pal", ".gbapal");
-const u8 gGraphics_TitleScreen_BoxArtMonTiles[] = INCGFX_U8("graphics/title_screen_frlg/firered/box_art_mon.png", ".4bpp.smol");
-const u8 gGraphics_TitleScreen_BoxArtMonMap[] = INCBIN_U8("graphics/title_screen_frlg/firered/box_art_mon.bin.smolTM");
+// Arte propio del título: tiles/paletas generados por make (gbagfx + compresSmol)
+// y tilemaps comprimidos con compresSmolTilemap (.bin.smolTM).
+const u16 gGraphics_TitleScreen_GameTitleLogoPals[] = INCGFX_U16("graphics/title_screen_frlg/firered/hypno_title_logo.png", ".gbapal");
+const u8 gGraphics_TitleScreen_GameTitleLogoTiles[] = INCGFX_U8("graphics/title_screen_frlg/firered/hypno_title_logo.png", ".8bpp.smol");
+const u8 gGraphics_TitleScreen_GameTitleLogoMap[] = INCBIN_U8("graphics/title_screen_frlg/firered/hypno_title_logo.bin.smolTM");
+const u16 gGraphics_TitleScreen_BoxArtMonPals[] = INCGFX_U16("graphics/title_screen_frlg/firered/box_art_mon_base.png", ".gbapal");
+const u8 gGraphics_TitleScreen_BoxArtMonTiles[] = INCGFX_U8("graphics/title_screen_frlg/firered/box_art_mon_base.png", ".4bpp.smol");
+const u8 gGraphics_TitleScreen_BoxArtMonMap[] = INCBIN_U8("graphics/title_screen_frlg/firered/box_art_mon_base.bin.smolTM");
 const u16 gGraphics_TitleScreen_BackgroundPals[] = INCGFX_U16("graphics/title_screen_frlg/firered/background.pal", ".gbapal");
 const u8 gGraphics_TitleScreen_CopyrightPressStartTiles[] = INCGFX_U8("graphics/title_screen_frlg/copyright_press_start.png", ".4bpp.smol");
 const u8 gGraphics_TitleScreen_CopyrightPressStartMap[] = INCBIN_U8("graphics/title_screen_frlg/copyright_press_start.bin.smolTM");
@@ -121,6 +123,9 @@ const u16 gTitleScreen_Slash_Pal[] = INCGFX_U16("graphics/title_screen_frlg/fire
 #endif
 
 #ifdef LEAFGREEN
+// TODO: generar assets comprimidos de hipno_title_logo y box_art_mon_base para LEAFGREEN
+//       (.gbapal, .smolTM, .8bpp.smol/.4bpp.smol) con Tilemap Studio / gbagfx.
+//       Por ahora se reusan los assets vanilla originales como placeholder.
 const u16 gGraphics_TitleScreen_GameTitleLogoPals[] = INCGFX_U16("graphics/title_screen_frlg/leafgreen/game_title_logo.pal", ".gbapal");
 const u8 gGraphics_TitleScreen_GameTitleLogoTiles[] = INCGFX_U8("graphics/title_screen_frlg/leafgreen/game_title_logo.png", ".8bpp.smol");
 const u8 gGraphics_TitleScreen_GameTitleLogoMap[] = INCBIN_U8("graphics/title_screen_frlg/leafgreen/game_title_logo.bin.smolTM");

@@ -4375,6 +4375,17 @@ bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct Evoluti
             if (GetCurrentRegion() != params[i].arg1)
                 currentCondition = TRUE;
             break;
+        case IF_NICKNAME_IS:
+        {
+            static const u8 sRequiredNickname[] = _("HeptaNo");
+            u8 nickname[POKEMON_NAME_LENGTH + 1];
+            GetMonData(mon, MON_DATA_NICKNAME, nickname);
+            if (!StringCompare(nickname, sRequiredNickname))
+            {
+                currentCondition = TRUE;
+            }
+            break;
+        }
         case CONDITIONS_END:
             break;
         }

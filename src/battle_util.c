@@ -3292,6 +3292,16 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
+        case ABILITY_NOCTURNAL_WALL:
+            if (shouldAbilityTrigger && !IsOpposingSideEmpty(battler))
+            {
+                gEffectBattler = battler;
+                SetStatChange(battler, STAT_DEF, 1);
+                SetStatChange(battler, STAT_SPDEF, 1);
+                BattleScriptCall(BattleScript_AbilityStatChange);
+                effect++;
+            }
+            break;
         case ABILITY_SUPERSWEET_SYRUP:
             if (shouldAbilityTrigger
              && !GetBattlerPartyState(battler)->supersweetSyrup
@@ -3451,6 +3461,28 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 SetStatChange(battler, stat, 1);
                 BattleScriptCall(BattleScript_AbilityStatChange);
                 effect++;
+            }
+            break;
+        case ABILITY_UNSTABLE_CODE:
+            if (shouldAbilityTrigger)
+            {
+                for (enum BattlerId i = 0; i < gBattlersCount; i++)
+                {
+                    if (IsBattlerAlly(battler, i) || !IsBattlerAlive(i))
+                        continue;
+
+                    // Copiar status condition del oponente (infección viral)
+                    gBattleMons[battler].status1 = gBattleMons[i].status1;
+
+                    // Copiar stat stages del oponente (absorber cambios de estadísticas)
+                    for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
+                        gBattleMons[battler].statStages[stat] = gBattleMons[i].statStages[stat];
+
+                    gEffectBattler = battler;
+                    BattleScriptCall(BattleScript_SwitchInAbilityMsg);
+                    effect++;
+                    break;
+                }
             }
             break;
         default:
@@ -4504,6 +4536,37 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 }
             }
             break;
+        case ABILITY_UNSTABLE_CODE:
+            {
+                if (NoAliveMonsForEitherParty())
+                    break;
+
+                if (NumFaintedBattlersByAttacker(battler) == 0)
+                    break;
+
+                gLastUsedAbility = ABILITY_UNSTABLE_CODE;
+                gEffectBattler = gBattlerAbility = battler;
+
+                // Subir todas las stats excepto Precisión
+                for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
+                {
+                    if (stat != STAT_ACC
+                     && CompareStat(battler, stat, MAX_STAT_STAGE, CMP_LESS_THAN, ABILITY_UNSTABLE_CODE))
+                    {
+                        SetStatChange(battler, stat, 1);
+                    }
+                }
+
+                // Subir Evasión por inestabilidad (fragmentos flotantes)
+                if (CompareStat(battler, STAT_EVASION, MAX_STAT_STAGE, CMP_LESS_THAN, ABILITY_UNSTABLE_CODE))
+                {
+                    SetStatChange(battler, STAT_EVASION, 1);
+                }
+
+                BattleScriptCall(BattleScript_AbilityStatChange);
+                effect = TRUE;
+            }
+            break;
         case ABILITY_BATTLE_BOND:
             {
                 if (NoAliveMonsForEitherParty()
@@ -5490,7 +5553,7 @@ bool32 CanSetNonVolatileStatus(enum BattlerId battlerAtk, enum BattlerId battler
             abilityDef = ABILITY_SWEET_VEIL;
             battleScript = BattleScript_AbilityProtectedTarget;
         }
-        else if (abilityDef == ABILITY_VITAL_SPIRIT || abilityDef == ABILITY_INSOMNIA)
+        else if (abilityDef == ABILITY_VITAL_SPIRIT || abilityDef == ABILITY_INSOMNIA || abilityDef == ABILITY_NOCTURNAL_WALL)
         {
             abilityAffected = TRUE;
             battleScript = BattleScript_PrintAbilityMadeIneffectiveRet;
@@ -9096,6 +9159,7 @@ enum ImmunityHealStatusOutcome TryImmunityAbilityHealStatus(enum BattlerId battl
         }
         break;
     case ABILITY_INSOMNIA:
+    case ABILITY_NOCTURNAL_WALL:
     case ABILITY_VITAL_SPIRIT:
         if (gBattleMons[battler].status1 & STATUS1_SLEEP)
         {
@@ -11464,6 +11528,7 @@ const u8 *GetRestFailureScript(enum BattlerId battler, enum Ability ability)
         return BattleScript_AlreadyAtFullHp;
 
     if (ability == ABILITY_INSOMNIA
+     || ability == ABILITY_NOCTURNAL_WALL
      || ability == ABILITY_VITAL_SPIRIT
      || ability == ABILITY_PURIFYING_SALT)
     {

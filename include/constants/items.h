@@ -1054,6 +1054,8 @@ enum __attribute__((packed)) Item
 
     // Hypno Romhack Items
     ITEM_CORRUPT_DISC = 874,
+    ITEM_PROTO_BALL = 875,
+    ITEM_ZUMO_ZANAMA = 876,
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

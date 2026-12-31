@@ -1,7 +1,7 @@
 #ifndef GUARD_TEXT_WINDOW_H
 #define GUARD_TEXT_WINDOW_H
 
-#define WINDOW_FRAMES_COUNT 20
+#define WINDOW_FRAMES_COUNT 21
 
 struct TilesPal
 {
@@ -11,6 +11,11 @@ struct TilesPal
 
 extern const u8 gTextWindowFrame1_Gfx[];
 extern const u16 gTextWindowFrame1_Pal[];
+extern const u8 gTextWindowFrame21_Gfx[];
+extern const u16 gTextWindowFrame21_Pal[];
+
+// Paleta de texto para tema oscuro (marco 21): colores claros sobre fondo oscuro
+extern const u16 sDarkThemeTextPal[];
 
 const struct TilesPal *GetWindowFrameTilesPal(u8 id);
 void LoadMessageBoxGfx(u8 windowId, u16 destOffset, u8 palOffset);

@@ -13018,7 +13018,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sHypnoLevelUpLearnset,
         .teachableLearnset = sHypnoTeachableLearnset,
         .formSpeciesIdTable = sHypnoFormSpeciesIdTable,
-        .evolutions = EVOLUTION({EVO_LEVEL, 79, SPECIES_HEPTANO, CONDITIONS({IF_KNOWS_MOVE, MOVE_DREAM_EATER},{IF_KNOWS_MOVE, MOVE_PSYCHIC},{IF_KNOWS_MOVE, MOVE_CALM_MIND},{IF_KNOWS_MOVE, MOVE_HYPNOSIS})}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 79, SPECIES_HEPTANO, CONDITIONS({IF_KNOWS_MOVE, MOVE_DREAM_EATER},{IF_KNOWS_MOVE, MOVE_PSYCHIC},{IF_KNOWS_MOVE, MOVE_CALM_MIND},{IF_KNOWS_MOVE, MOVE_HYPNOSIS},{IF_NICKNAME_IS, 0},{IF_SPECIES_IN_PARTY, SPECIES_GIRAFARIG})}),
     },
 
     [SPECIES_HEPTANO] =
@@ -13038,14 +13038,14 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE),
-        .abilities = { ABILITY_INSOMNIA, ABILITY_FOREWARN, ABILITY_INNER_FOCUS },
+        .abilities = { ABILITY_NOCTURNAL_WALL, ABILITY_FOREWARN, ABILITY_INNER_FOCUS },
         .bodyColor = BODY_COLOR_YELLOW,
         .speciesName = _("HeptaNo"),
         .cryId = CRY_HYPNO,
         .natDexNum = NATIONAL_DEX_HYPNO,
         .categoryName = _("Hypnosis"),
         .height = 20,
-        .weight = 1000,
+        .weight = 2200,
         .description = COMPOUND_STRING(
             "HeptaNo... Un extraño experimento\n"
             "autoinflingido por parte de un Hypno\n"
@@ -19279,8 +19279,8 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .friendship = 0,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL),
-        .abilities = { ABILITY_DOWNLOAD, ABILITY_ANALYTIC, ABILITY_TECHNICIAN },
-        .bodyColor = BODY_COLOR_BLACK,
+        .abilities = { ABILITY_UNSTABLE_CODE, ABILITY_ANALYTIC, ABILITY_TECHNICIAN },
+        .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Malwaragon"),
         .cryId = CRY_PORYGON2,
         .natDexNum = NATIONAL_DEX_MALWARAGON,

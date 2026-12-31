@@ -427,7 +427,7 @@ static const u16 sMainMenuBgPal[] = INCGFX_U16("graphics/interface/main_menu_bg.
 static const u16 sMainMenuTextPal[] = INCGFX_U16("graphics/interface/main_menu_text.pal", ".gbapal");
 
 static const u8 sTextColor_Headers[] = {TEXT_DYNAMIC_COLOR_1, TEXT_DYNAMIC_COLOR_2, TEXT_DYNAMIC_COLOR_3};
-static const u8 sTextColor_MenuInfo[] = {TEXT_DYNAMIC_COLOR_1, TEXT_COLOR_WHITE, TEXT_DYNAMIC_COLOR_3};
+static const u8 sTextColor_MenuInfo[] = {TEXT_DYNAMIC_COLOR_1, TEXT_COLOR_WHITE, TEXT_DYNAMIC_COLOR_4};
 
 static const struct BgTemplate sMainMenuBgTemplates[] = {
     {
@@ -772,29 +772,62 @@ static void Task_DisplayMainMenu(u8 taskId)
         SetGpuReg(REG_OFFSET_BLDALPHA, 0);
         SetGpuReg(REG_OFFSET_BLDY, 7);
 
-        palette = RGB_BLACK;
-        LoadPalette(&palette, BG_PLTT_ID(15) + 14, PLTT_SIZEOF(1));
-
-        palette = RGB_WHITE;
-        LoadPalette(&palette, BG_PLTT_ID(15) + 10, PLTT_SIZEOF(1));
-
-        palette = RGB(12, 12, 12);
-        LoadPalette(&palette, BG_PLTT_ID(15) + 11, PLTT_SIZEOF(1));
-
-        palette = RGB(26, 26, 25);
-        LoadPalette(&palette, BG_PLTT_ID(15) + 12, PLTT_SIZEOF(1));
-
-        // Note: If there is no save file, the save block is zeroed out,
-        // so the default gender is MALE.
-        if (gSaveBlock2Ptr->playerGender == MALE)
+        if (gSaveBlock2Ptr->optionsWindowFrameType == 20)
         {
-            palette = RGB(4, 16, 31);
-            LoadPalette(&palette, BG_PLTT_ID(15) + 1, PLTT_SIZEOF(1));
+            // Tema oscuro (marco 21): misma paleta C que sDarkThemeTextPal para el
+            // selector de partida (CONTINUE / NEW GAME / OPTION), sin fondo blanco.
+            // Copiar los colores del frame 21 directamente evita que diverjan las
+            // letras y sombras del menú, los textbox y los bordes.
+            LoadPalette(sDarkThemeTextPal + 14, BG_PLTT_ID(15) + 14, PLTT_SIZEOF(1));
+            LoadPalette(sDarkThemeTextPal + 1, BG_PLTT_ID(15) + 10, PLTT_SIZEOF(1)); // fondo
+            LoadPalette(sDarkThemeTextPal + 2, BG_PLTT_ID(15) + 11, PLTT_SIZEOF(1)); // letras
+            LoadPalette(sDarkThemeTextPal + 3, BG_PLTT_ID(15) + 12, PLTT_SIZEOF(1)); // sombra
+            LoadPalette(sDarkThemeTextPal + 2, BG_PLTT_ID(15) + 2, PLTT_SIZEOF(1));  // letras auxiliares
+            LoadPalette(sDarkThemeTextPal + 3, BG_PLTT_ID(15) + 3, PLTT_SIZEOF(1));  // sombra auxiliar
+
+            // Note: If there is no save file, the save block is zeroed out,
+            // so the default gender is MALE.
+            if (gSaveBlock2Ptr->playerGender == MALE)
+            {
+                palette = RGB(14, 22, 31);   // 1: azul claro legible (datos del guardado)
+                LoadPalette(&palette, BG_PLTT_ID(15) + 1, PLTT_SIZEOF(1));
+                palette = RGB(8, 12, 20);    // 13: sombra azul propia de los stats
+            }
+            else
+            {
+                palette = RGB(31, 10, 22);   // 1: rosa legible
+                LoadPalette(&palette, BG_PLTT_ID(15) + 1, PLTT_SIZEOF(1));
+                palette = RGB(20, 6, 14);    // 13: sombra rosa propia de los stats
+            }
+            LoadPalette(&palette, BG_PLTT_ID(15) + 13, PLTT_SIZEOF(1));
         }
         else
         {
-            palette = RGB(31, 3, 21);
-            LoadPalette(&palette, BG_PLTT_ID(15) + 1, PLTT_SIZEOF(1));
+            palette = RGB_BLACK;
+            LoadPalette(&palette, BG_PLTT_ID(15) + 14, PLTT_SIZEOF(1));
+
+            palette = RGB_WHITE;
+            LoadPalette(&palette, BG_PLTT_ID(15) + 10, PLTT_SIZEOF(1));
+
+            palette = RGB(12, 12, 12);
+            LoadPalette(&palette, BG_PLTT_ID(15) + 11, PLTT_SIZEOF(1));
+
+            palette = RGB(26, 26, 25);
+            LoadPalette(&palette, BG_PLTT_ID(15) + 12, PLTT_SIZEOF(1));
+            LoadPalette(&palette, BG_PLTT_ID(15) + 13, PLTT_SIZEOF(1));
+
+            // Note: If there is no save file, the save block is zeroed out,
+            // so the default gender is MALE.
+            if (gSaveBlock2Ptr->playerGender == MALE)
+            {
+                palette = RGB(4, 16, 31);
+                LoadPalette(&palette, BG_PLTT_ID(15) + 1, PLTT_SIZEOF(1));
+            }
+            else
+            {
+                palette = RGB(31, 3, 21);
+                LoadPalette(&palette, BG_PLTT_ID(15) + 1, PLTT_SIZEOF(1));
+            }
         }
 
         switch (gTasks[taskId].tMenuType)
@@ -2149,7 +2182,7 @@ void NewGameBirchSpeech_SetDefaultPlayerName(u8 nameId)
 
 static void CreateMainMenuErrorWindow(const u8 *str)
 {
-    FillWindowPixelBuffer(7, PIXEL_FILL(1));
+    FillWindowPixelBuffer(7, PIXEL_FILL(gSaveBlock2Ptr->optionsWindowFrameType == 20 ? 0xA : 1));
     AddTextPrinterParameterized(7, FONT_NORMAL, str, 0, 1, 2, 0);
     PutWindowTilemap(7);
     CopyWindowToVram(7, COPYWIN_GFX);
